@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教程二：内容选题方法论</title>
+    <style>
+        :root {
+            --primary: #FE2C55;
+            --secondary: #25F4EE;
+            --dark: #161823;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+            background: #f8f9fa;
+            color: #2C3E50;
+            line-height: 1.7;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .back-link {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1D1D1F;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .topic-paths {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .topic-path {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .topic-path.hot {
+            border-color: #FE2C55;
+            background: linear-gradient(135deg, rgba(254, 44, 85, 0.08), rgba(254, 44, 85, 0.02));
+        }
+
+        .topic-path.hot .path-icon { font-size: 36px; }
+
+        .topic-path.pain {
+            border-color: #667EEA;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08), rgba(102, 126, 234, 0.02));
+        }
+
+        .topic-path.pro {
+            border-color: #25F4EE;
+            background: linear-gradient(135deg, rgba(37, 244, 238, 0.08), rgba(37, 244, 238, 0.02));
+        }
+
+        .path-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .path-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1D1D1F;
+        }
+
+        .path-desc {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .path-example {
+            margin-top: 12px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .dimensions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .dimension-box {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 24px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .dimension-box:nth-child(2) { border-color: #25F4EE; }
+        .dimension-box:nth-child(3) { border-color: #667EEA; }
+        .dimension-box:nth-child(4) { border-color: #F59E0B; }
+
+        .dimension-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dimension-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .workflow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .workflow-step {
+            flex: 1;
+            min-width: 120px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .workflow-step-num {
+            width: 28px;
+            height: 28px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            margin: 0 auto 10px;
+        }
+
+        .workflow-step-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1D1D1F;
+        }
+
+        .workflow-arrow {
+            font-size: 24px;
+            color: #ccc;
+        }
+
+        .formula-box {
+            background: #1D1D1F;
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+
+        .formula-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #25F4EE;
+            margin-bottom: 16px;
+        }
+
+        .formula-item {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .formula-item:last-child { border-bottom: none; }
+
+        .formula-tag {
+            background: var(--primary);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .formula-content {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            border-top: 1px solid #eee;
+        }
+
+        .nav-btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn.prev { background: #f1f3f5; color: #666; }
+        .nav-btn.next { background: linear-gradient(135deg, #667EEA, #764BA2); color: white; }
+
+        @media (max-width: 768px) {
+            .topic-paths { grid-template-columns: 1fr; }
+            .dimensions-grid { grid-template-columns: 1fr; }
+            .workflow { flex-direction: column; }
+            .workflow-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="index.html" class="back-link">← 返回目录</a>
+        <h1>内容选题方法论</h1>
+        <p class="header-subtitle" style="opacity: 0.9;">教程二 · 三种选题路径 · 四个判断维度</p>
+    </div>
+
+    <div class="container">
+        <!-- 三种选题路径 -->
+        <div class="card">
+            <h2 class="section-title">🔥 三种选题路径</h2>
+            <div class="topic-paths">
+                <div class="topic-path hot">
+                    <div class="path-icon">🔥</div>
+                    <div class="path-title">热点选题</div>
+                    <div class="path-desc">蹭热点事件，借势流量爆发</div>
+                    <div class="path-example">
+                        <strong>适用场景：</strong>重大节日、社会热点、平台活动、名人事件
+                    </div>
+                </div>
+                <div class="topic-path pain">
+                    <div class="path-icon">💢</div>
+                    <div class="path-title">痛点选题</div>
+                    <div class="path-desc">直击用户痛点，引发共鸣转发</div>
+                    <div class="path-example">
+                        <strong>适用场景：</strong>职场焦虑、生活困惑、情感问题、消费决策
+                    </div>
+                </div>
+                <div class="topic-path pro">
+                    <div class="path-icon">🎓</div>
+                    <div class="path-title">专业选题</div>
+                    <div class="path-desc">展示专业能力，建立信任背书</div>
+                    <div class="path-example">
+                        <strong>适用场景：</strong>行业干货、技能教程、经验分享、案例拆解
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 选题判断维度 -->
+        <div class="card">
+            <h2 class="section-title">📊 选题四维判断法</h2>
+            <div class="dimensions-grid">
+                <div class="dimension-box">
+                    <div class="dimension-title">
+                        <span>👥</span> 受众匹配度
+                    </div>
+                    <div class="dimension-desc">选题是否精准触达目标用户群体，与账号定位是否一致</div>
+                </div>
+                <div class="dimension-box">
+                    <div class="dimension-title">
+                        <span>✨</span> 内容差异化
+                    </div>
+                    <div class="dimension-desc">与同类内容相比，是否有新视角、新表达、新价值</div>
+                </div>
+                <div class="dimension-box">
+                    <div class="dimension-title">
+                        <span>⚡</span> 可执行性
+                    </div>
+                    <div class="dimension-desc">是否有足够的素材支撑，能否持续产出系列内容</div>
+                </div>
+                <div class="dimension-box">
+                    <div class="dimension-title">
+                        <span>📈</span> 长期价值
+                    </div>
+                    <div class="dimension-desc">是否具有搜索价值，能否持续吸引自然流量</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 选题工作流 -->
+        <div class="card">
+            <h2 class="section-title">🔄 选题执行工作流</h2>
+            <div class="workflow">
+                <div class="workflow-step">
+                    <div class="workflow-step-num">1</div>
+                    <div class="workflow-step-title">热点追踪</div>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                    <div class="workflow-step-num">2</div>
+                    <div class="workflow-step-title">竞品分析</div>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                    <div class="workflow-step-num">3</div>
+                    <div class="workflow-step-title">四维评估</div>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                    <div class="workflow-step-num">4</div>
+                    <div class="workflow-step-title">差异化改编</div>
+                </div>
+                <div class="workflow-arrow">→</div>
+                <div class="workflow-step">
+                    <div class="workflow-step-num">5</div>
+                    <div class="workflow-step-title">确认选题</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 选题公式 -->
+        <div class="card">
+            <h2 class="section-title">💎 高质量选题公式</h2>
+            <div class="formula-box">
+                <div class="formula-title">爆款选题 = 情绪触发 + 实用价值 + 差异化视角</div>
+                <div class="formula-item">
+                    <span class="formula-tag">情绪</span>
+                    <div class="formula-content">
+                        <strong>焦虑型：</strong>为什么你总是XXX？（引发焦虑共鸣）<br>
+                        <strong>期待型：</strong>这样做，下一个爆的就是你！（给予希望）
+                    </div>
+                </div>
+                <div class="formula-item">
+                    <span class="formula-tag">价值</span>
+                    <div class="formula-content">
+                        <strong>干货型：</strong>X个技巧，让你轻松XXX<br>
+                        <strong>揭秘型：</strong>揭秘XXX行业内幕！
+                    </div>
+                </div>
+                <div class="formula-item">
+                    <span class="formula-tag">差异</span>
+                    <div class="formula-content">
+                        <strong>反常识：</strong>别再XXX了，这才是正确的做法！<br>
+                        <strong>对比型：</strong>XXX vs XXX，差距居然这么大！
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 本章总结 -->
+        <div class="card" style="background: linear-gradient(135deg, #667EEA, #764BA2); color: white;">
+            <h3 style="font-size: 18px; margin-bottom: 16px;">📋 本章要点</h3>
+            <ul style="font-size: 15px; line-height: 2; padding-left: 20px;">
+                <li>三种选题路径：热点选题、痛点选题、专业选题</li>
+                <li>四维评估：受众匹配度、内容差异化、可执行性、长期价值</li>
+                <li>选题公式：情绪触发 + 实用价值 + 差异化视角</li>
+                <li>建立选题库：日常积累素材，形成选题素材池</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="nav-footer">
+        <a href="tutorial-01-positioning.html" class="nav-btn prev">← 上一课</a>
+        <a href="tutorial-03-viral-formulas.html" class="nav-btn next">下一课 →</a>
+    </div>
+</body>
+</html>

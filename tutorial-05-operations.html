@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教程五：账号运营与数据增长</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+            background: #f8f9fa;
+            color: #2C3E50;
+            line-height: 1.7;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #8B5CF6 0%, #A78BFA 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .back-link {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            margin-bottom: 24px;
+        }
+
+        .stages-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stage {
+            flex: 1;
+            text-align: center;
+            padding: 20px 12px;
+            background: white;
+            border-radius: 12px;
+            border: 2px solid transparent;
+        }
+
+        .stage.active { border-color: #8B5CF6; }
+        .stage:nth-child(1) { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+        .stage:nth-child(3) { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+        .stage:nth-child(5) { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+        .stage:nth-child(7) { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+
+        .stage-num {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .stage-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .stage-time {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .stage-arrow {
+            font-size: 20px;
+            color: #8B5CF6;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .metric-box {
+            background: linear-gradient(135deg, #8B5CF6, #A78BFA);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            color: white;
+        }
+
+        .metric-icon {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .metric-name {
+            font-size: 11px;
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .review-steps {
+            counter-reset: step;
+        }
+
+        .review-step {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .review-step::before {
+            counter-increment: step;
+            content: counter(step);
+            width: 32px;
+            height: 32px;
+            background: #8B5CF6;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .review-step-content h4 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .review-step-content p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .chart-container {
+            height: 260px;
+            margin: 20px 0;
+        }
+
+        .weight-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .weight-table th,
+        .weight-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .weight-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .weight-table td {
+            font-size: 14px;
+        }
+
+        .stage-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .stage-badge.cold { background: #FEF3C7; color: #B45309; }
+        .stage-badge.growth { background: #DBEAFE; color: #1D4ED8; }
+        .stage-badge.stable { background: #D1FAE5; color: #059669; }
+        .stage-badge.monetize { background: #FCE7F3; color: #DB2777; }
+
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            border-top: 1px solid #eee;
+        }
+
+        .nav-btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn.prev { background: #f1f3f5; color: #666; }
+        .nav-btn.next { background: linear-gradient(135deg, #8B5CF6, #A78BFA); color: white; }
+
+        @media (max-width: 768px) {
+            .stages-flow { flex-direction: column; }
+            .stage-arrow { transform: rotate(90deg); }
+            .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="index.html" class="back-link">← 返回目录</a>
+        <h1>账号运营与数据增长</h1>
+        <p class="header-subtitle" style="opacity: 0.9;">教程五 · 四阶段运营 · 数据复盘</p>
+    </div>
+
+    <div class="container">
+        <!-- 四阶段运营 -->
+        <div class="card">
+            <h2 class="section-title" style="font-size: 24px; margin-bottom: 20px;">📈 账号运营四阶段</h2>
+            <div class="stages-flow">
+                <div class="stage active">
+                    <div class="stage-num">🥶</div>
+                    <div class="stage-name">冷启动期</div>
+                    <div class="stage-time">0-1万粉</div>
+                </div>
+                <div class="stage-arrow">→</div>
+                <div class="stage">
+                    <div class="stage-num">🚀</div>
+                    <div class="stage-name">成长期</div>
+                    <div class="stage-time">1-10万粉</div>
+                </div>
+                <div class="stage-arrow">→</div>
+                <div class="stage">
+                    <div class="stage-num">📊</div>
+                    <div class="stage-name">稳定期</div>
+                    <div class="stage-time">10-50万粉</div>
+                </div>
+                <div class="stage-arrow">→</div>
+                <div class="stage">
+                    <div class="stage-num">💰</div>
+                    <div class="stage-name">变现期</div>
+                    <div class="stage-time">50万+粉</div>
+                </div>
+            </div>
+
+            <table class="weight-table">
+                <thead>
+                    <tr>
+                        <th>阶段</th>
+                        <th>核心指标</th>
+                        <th>重点任务</th>
+                        <th>内容策略</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="stage-badge cold">冷启动</span></td>
+                        <td>完播率、互动率</td>
+                        <td>找准定位、测试内容</td>
+                        <td>垂直深耕单一领域</td>
+                    </tr>
+                    <tr>
+                        <td><span class="stage-badge growth">成长期</span></td>
+                        <td>涨粉速度、爆款率</td>
+                        <td>多出爆款、快速涨粉</td>
+                        <td>蹭热点+持续输出</td>
+                    </tr>
+                    <tr>
+                        <td><span class="stage-badge stable">稳定期</span></td>
+                        <td>粉丝活跃、粘性</td>
+                        <td>维护粉丝、提粘性</td>
+                        <td>人设强化+互动内容</td>
+                    </tr>
+                    <tr>
+                        <td><span class="stage-badge monetize">变现期</span></td>
+                        <td>转化率、GMV</td>
+                        <td>商业变现、GMV增长</td>
+                        <td>种草+带货内容</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 核心数据指标 -->
+        <div class="card">
+            <h2 class="section-title" style="font-size: 24px; margin-bottom: 20px;">📊 五大核心数据指标</h2>
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <div class="metric-icon">👥</div>
+                    <div class="metric-name">粉丝数</div>
+                    <div class="metric-value">10W+</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-icon">📹</div>
+                    <div class="metric-name">作品数</div>
+                    <div class="metric-value">50+</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-icon">💬</div>
+                    <div class="metric-name">互动率</div>
+                    <div class="metric-value">5%+</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-icon">🚪</div>
+                    <div class="metric-name">主页访问</div>
+                    <div class="metric-value">10%+</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-icon">⏱️</div>
+                    <div class="metric-name">完播率</div>
+                    <div class="metric-value">35%+</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="dataChart"></canvas>
+            </div>
+        </div>
+
+        <!-- 数据复盘四步法 -->
+        <div class="card">
+            <h2 class="section-title" style="font-size: 24px; margin-bottom: 20px;">🔍 数据复盘四步法</h2>
+            <div class="review-steps">
+                <div class="review-step">
+                    <div class="review-step-content">
+                        <h4>Step 1: 数据采集</h4>
+                        <p>收集播放量、点赞、评论、收藏、转发、涨粉等基础数据</p>
+                    </div>
+                </div>
+                <div class="review-step">
+                    <div class="review-step-content">
+                        <h4>Step 2: 原因分析</h4>
+                        <p>对比爆款与普通视频，找出数据差异背后的内容原因</p>
+                    </div>
+                </div>
+                <div class="review-step">
+                    <div class="review-step-content">
+                        <h4>Step 3: 问题识别</h4>
+                        <p>定位内容问题：选题、标题、封面、节奏、互动设计等</p>
+                    </div>
+                </div>
+                <div class="review-step">
+                    <div class="review-step-content">
+                        <h4>Step 4: 策略优化</h4>
+                        <p>制定下一阶段优化计划，更新内容SOP</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #8B5CF6, #A78BFA); color: white;">
+            <h3 style="font-size: 18px; margin-bottom: 16px;">📋 本章要点</h3>
+            <ul style="font-size: 15px; line-height: 2; padding-left: 20px;">
+                <li>账号四阶段：冷启动→成长期→稳定期→变现期</li>
+                <li>每个阶段关注的核心指标不同</li>
+                <li>数据复盘是持续优化的关键</li>
+                <li>建立数据看板，每日监控关键指标变化</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="nav-footer">
+        <a href="tutorial-04-title-methods.html" class="nav-btn prev">← 上一课</a>
+        <a href="tutorial-06-monetization.html" class="nav-btn next">下一课 →</a>
+    </div>
+
+    <script>
+        new Chart(document.getElementById('dataChart'), {
+            type: 'line',
+            data: {
+                labels: ['第1周', '第2周', '第3周', '第4周', '第5周', '第6周'],
+                datasets: [{
+                    label: '播放量(万)',
+                    data: [5000, 8000, 12000, 25000, 45000, 80000],
+                    borderColor: '#8B5CF6',
+                    backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }, {
+                    label: '粉丝数(万)',
+                    data: [1000, 2500, 5000, 10000, 18000, 35000],
+                    borderColor: '#10B981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: v => v >= 10000 ? (v/10000) + 'W' : v
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

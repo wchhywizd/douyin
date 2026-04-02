@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教程三：爆款内容底层逻辑</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #FE2C55;
+            --secondary: #25F4EE;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+            background: #f8f9fa;
+            color: #2C3E50;
+            line-height: 1.7;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .back-link {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .logic-chain {
+            position: relative;
+        }
+
+        .logic-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 24px;
+            padding: 24px;
+            background: #f8f9fa;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .logic-step::before {
+            content: '';
+            position: absolute;
+            left: 44px;
+            top: 80px;
+            bottom: -24px;
+            width: 2px;
+            background: linear-gradient(to bottom, #F59E0B, #FFE4B5);
+        }
+
+        .logic-step:last-child::before { display: none; }
+
+        .step-num {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #F59E0B, #FBBF24);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .step-content { flex: 1; }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #1D1D1F;
+        }
+
+        .step-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .step-impact {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: rgba(245, 158, 11, 0.1);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #F59E0B;
+        }
+
+        .metrics-chart {
+            height: 300px;
+            margin: 20px 0;
+        }
+
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .formula-card {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .formula-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .formula-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #92400E;
+            margin-bottom: 6px;
+        }
+
+        .formula-value {
+            font-size: 28px;
+            font-weight: 800;
+            color: #F59E0B;
+        }
+
+        .formula-unit {
+            font-size: 14px;
+            color: #92400E;
+        }
+
+        .recommendation-flow {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .flow-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .pool {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .pool-level {
+            text-align: center;
+            padding: 16px 24px;
+            background: white;
+            border-radius: 12px;
+            min-width: 120px;
+        }
+
+        .pool-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+        .pool-users {
+            font-size: 20px;
+            font-weight: 700;
+            color: #F59E0B;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            font-size: 24px;
+            color: #F59E0B;
+            margin: 16px 0;
+        }
+
+        .tips-box {
+            background: linear-gradient(135deg, #F59E0B, #FBBF24);
+            color: white;
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .tips-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .tips-list {
+            list-style: none;
+        }
+
+        .tips-list li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            font-size: 14px;
+        }
+
+        .tips-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+        }
+
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            border-top: 1px solid #eee;
+        }
+
+        .nav-btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn.prev { background: #f1f3f5; color: #666; }
+        .nav-btn.next { background: linear-gradient(135deg, #F59E0B, #FBBF24); color: white; }
+
+        @media (max-width: 768px) {
+            .formula-grid { grid-template-columns: 1fr; }
+            .pool { flex-direction: column; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="index.html" class="back-link">← 返回目录</a>
+        <h1>爆款内容底层逻辑</h1>
+        <p class="header-subtitle" style="opacity: 0.9;">教程三 · 五大底层逻辑 · 流量池机制</p>
+    </div>
+
+    <div class="container">
+        <!-- 五大底层逻辑 -->
+        <div class="card">
+            <h2 class="section-title">🧠 爆款内容的五大底层逻辑</h2>
+            <div class="logic-chain">
+                <div class="logic-step">
+                    <div class="step-num">1</div>
+                    <div class="step-content">
+                        <div class="step-title">选题决定传播</div>
+                        <div class="step-desc">选题决定了内容能否被广泛传播。选择有话题性、有共鸣点的选题是爆款的基础。</div>
+                        <span class="step-impact">📊 影响初始流量池大小</span>
+                    </div>
+                </div>
+                <div class="logic-step">
+                    <div class="step-num">2</div>
+                    <div class="step-content">
+                        <div class="step-title">标题决定点击</div>
+                        <div class="step-desc">标题决定了用户是否点击查看。好的标题要引发好奇、创造期待、给出承诺。</div>
+                        <span class="step-impact">🎯 CTR点击率核心</span>
+                    </div>
+                </div>
+                <div class="logic-step">
+                    <div class="step-num">3</div>
+                    <div class="step-content">
+                        <div class="step-title">封面决定欲望</div>
+                        <div class="step-desc">封面决定了用户是否想点击。一张好封面要信息量大、视觉冲击、激发好奇。</div>
+                        <span class="step-impact">👆 首次视觉冲击</span>
+                    </div>
+                </div>
+                <div class="logic-step">
+                    <div class="step-num">4</div>
+                    <div class="step-content">
+                        <div class="step-title">内容决定完播</div>
+                        <div class="step-desc">内容质量决定了用户是否会看完。开头要有钩子，节奏要紧凑，结尾要有悬念。</div>
+                        <span class="step-impact">⏱️ 完播率核心指标</span>
+                    </div>
+                </div>
+                <div class="logic-step">
+                    <div class="step-num">5</div>
+                    <div class="step-content">
+                        <div class="step-title">互动决定推荐</div>
+                        <div class="step-desc">评论、点赞、收藏、转发等互动数据决定了抖音是否推荐给更多人。</div>
+                        <span class="step-impact">🚀 进入更大流量池</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关键指标 -->
+        <div class="card">
+            <h2 class="section-title">📊 关键数据指标</h2>
+            <div class="metrics-chart">
+                <canvas id="metricsChart"></canvas>
+            </div>
+            <div class="formula-grid">
+                <div class="formula-card">
+                    <div class="formula-icon">📊</div>
+                    <div class="formula-name">完播率</div>
+                    <div class="formula-value">35<span class="formula-unit">%+</span></div>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-icon">💬</div>
+                    <div class="formula-name">互动率</div>
+                    <div class="formula-value">5<span class="formula-unit">%+</span></div>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-icon">👍</div>
+                    <div class="formula-name">点赞率</div>
+                    <div class="formula-value">3<span class="formula-unit">%+</span></div>
+                </div>
+                <div class="formula-card">
+                    <div class="formula-icon">🔄</div>
+                    <div class="formula-name">转发率</div>
+                    <div class="formula-value">0.5<span class="formula-unit">%+</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 流量池机制 -->
+        <div class="card">
+            <h2 class="section-title">🏊 抖音流量池机制</h2>
+            <div class="recommendation-flow">
+                <div class="flow-title">推荐算法阶梯式曝光</div>
+                <div class="pool">
+                    <div class="pool-level">
+                        <div class="pool-name">冷启动池</div>
+                        <div class="pool-users">200-500</div>
+                    </div>
+                    <div class="pool-level">
+                        <div class="pool-name">初级池</div>
+                        <div class="pool-users">3K-5K</div>
+                    </div>
+                    <div class="pool-level">
+                        <div class="pool-name">中级池</div>
+                        <div class="pool-users">1W-10W</div>
+                    </div>
+                    <div class="pool-level">
+                        <div class="pool-name">高级池</div>
+                        <div class="pool-users">30W+</div>
+                    </div>
+                    <div class="pool-level">
+                        <div class="pool-name">爆款池</div>
+                        <div class="pool-users">100W+</div>
+                    </div>
+                </div>
+                <div class="flow-arrow">↑ 数据达标自动进入下一级流量池 ↑</div>
+            </div>
+        </div>
+
+        <!-- 提升技巧 -->
+        <div class="card">
+            <div class="tips-box">
+                <div class="tips-title">💡 提升完播率的技巧</div>
+                <ul class="tips-list">
+                    <li>视频时长控制在15-60秒内，保持紧凑节奏</li>
+                    <li>开头3秒必须有强钩子，制造悬念或冲突</li>
+                    <li>设置"未完成的任务"，让用户想看完结果</li>
+                    <li>在视频结尾设置互动点，引导评论延长停留</li>
+                    <li>背景音乐选择节奏感强的BGM增加观看趣味</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 总结 -->
+        <div class="card" style="background: linear-gradient(135deg, #F59E0B, #FBBF24); color: white;">
+            <h3 style="font-size: 18px; margin-bottom: 16px;">📋 本章要点</h3>
+            <ul style="font-size: 15px; line-height: 2; padding-left: 20px;">
+                <li>爆款五要素：选题 → 标题 → 封面 → 完播 → 互动</li>
+                <li>完播率是进入更大流量池的核心指标</li>
+                <li>抖音采用阶梯式流量池，越过数据门槛自动升级</li>
+                <li>冷启动期重点关注：完播率 > 互动率 > 点赞率</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="nav-footer">
+        <a href="tutorial-02-content-topics.html" class="nav-btn prev">← 上一课</a>
+        <a href="tutorial-04-title-methods.html" class="nav-btn next">下一课 →</a>
+    </div>
+
+    <script>
+        new Chart(document.getElementById('metricsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['完播率', '互动率', '点赞率', '评论率', '转发率'],
+                datasets: [{
+                    label: '达标线',
+                    data: [35, 5, 3, 1, 0.5],
+                    backgroundColor: 'rgba(245, 158, 11, 0.8)',
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: v => v + '%'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

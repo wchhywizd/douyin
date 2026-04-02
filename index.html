@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抖音增长进阶课 - 教程目录</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #FE2C55;
+            --secondary: #25F4EE;
+            --dark: #161823;
+            --light: #F1F3F5;
+            --text: #2C3E50;
+            --text-light: #868E96;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #161823 0%, #2C3E50 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FE2C55, #25F4EE);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .module-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 32px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(254, 44, 85, 0.3);
+            border-color: var(--primary);
+        }
+
+        .module-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #FE2C55, #FE2C55);
+            border-radius: 14px;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .module-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .module-desc {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .module-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .topic-tag {
+            padding: 6px 12px;
+            background: rgba(37, 244, 238, 0.15);
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--secondary);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🎬</div>
+            <h1>抖音增长进阶课</h1>
+            <p class="subtitle">从0到1打造爆款账号</p>
+        </div>
+
+        <div class="modules">
+            <a href="tutorial-01-positioning.html" class="module-card">
+                <div class="module-number">01</div>
+                <div class="module-title">账号定位与赛道选择</div>
+                <div class="module-desc">掌握定位三要素，选择最适合你的赛道，建立差异化竞争优势</div>
+                <div class="module-topics">
+                    <span class="topic-tag">定位三要素</span>
+                    <span class="topic-tag">赛道选择</span>
+                    <span class="topic-tag">竞品分析</span>
+                </div>
+            </a>
+
+            <a href="tutorial-02-content-topics.html" class="module-card">
+                <div class="module-number">02</div>
+                <div class="module-title">内容选题方法论</div>
+                <div class="module-desc">三种选题路径 + 四个判断维度，持续产出高质量内容</div>
+                <div class="module-topics">
+                    <span class="topic-tag">热点选题</span>
+                    <span class="topic-tag">痛点选题</span>
+                    <span class="topic-tag">专业选题</span>
+                </div>
+            </a>
+
+            <a href="tutorial-03-viral-formulas.html" class="module-card">
+                <div class="module-number">03</div>
+                <div class="module-title">爆款内容底层逻辑</div>
+                <div class="module-desc">揭秘爆款内容的五大底层逻辑，让你的内容更具传播力</div>
+                <div class="module-topics">
+                    <span class="topic-tag">选题传播</span>
+                    <span class="topic-tag">标题公式</span>
+                    <span class="topic-tag">完播率</span>
+                </div>
+            </a>
+
+            <a href="tutorial-04-title-methods.html" class="module-card">
+                <div class="module-number">04</div>
+                <div class="module-title">爆款标题八大公式</div>
+                <div class="module-desc">数字法、痛点法、对比法等实用标题公式，快速提升点击率</div>
+                <div class="module-topics">
+                    <span class="topic-tag">数字法</span>
+                    <span class="topic-tag">悬念法</span>
+                    <span class="topic-tag">对比法</span>
+                </div>
+            </a>
+
+            <a href="tutorial-05-operations.html" class="module-card">
+                <div class="module-number">05</div>
+                <div class="module-title">账号运营与数据增长</div>
+                <div class="module-desc">粉丝运营、留存策略、数据分析，四个阶段系统化运营</div>
+                <div class="module-topics">
+                    <span class="topic-tag">冷启动</span>
+                    <span class="topic-tag">数据复盘</span>
+                    <span class="topic-tag">权重机制</span>
+                </div>
+            </a>
+
+            <a href="tutorial-06-monetization.html" class="module-card">
+                <div class="module-number">06</div>
+                <div class="module-title">变现路径与商业闭环</div>
+                <div class="module-desc">五大变现模式 + 直播带货全链路 + 私域引流转化</div>
+                <div class="module-topics">
+                    <span class="topic-tag">直播带货</span>
+                    <span class="topic-tag">私域运营</span>
+                    <span class="topic-tag">商业闭环</span>
+                </div>
+            </a>
+
+            <a href="tutorial-07-cover-design.html" class="module-card">
+                <div class="module-number">07</div>
+                <div class="module-title">封面设计法则</div>
+                <div class="module-desc">一张好封面抵过千言万语，提升点击欲望的视觉设计技巧</div>
+                <div class="module-topics">
+                    <span class="topic-tag">封面构图</span>
+                    <span class="topic-tag">文字排版</span>
+                    <span class="topic-tag">色彩搭配</span>
+                </div>
+            </a>
+
+            <a href="tutorial-08-growth-checklist.html" class="module-card">
+                <div class="module-number">08</div>
+                <div class="module-title">增长自查清单</div>
+                <div class="module-desc">系统化自查清单，诊断账号问题，制定优化策略</div>
+                <div class="module-topics">
+                    <span class="topic-tag">诊断模型</span>
+                    <span class="topic-tag">优化策略</span>
+                    <span class="topic-tag">执行计划</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>抖音增长进阶课 · 教程目录</p>
+            <p style="margin-top: 8px; font-size: 13px;">共8个教程模块 · 系统化学习路径</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教程四：爆款标题八大公式</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+            background: #f8f9fa;
+            color: #2C3E50;
+            line-height: 1.7;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .back-link {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            margin-bottom: 24px;
+        }
+
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .formula-card {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-radius: 16px;
+            padding: 24px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .formula-card:hover {
+            border-color: #10B981;
+            transform: translateY(-4px);
+        }
+
+        .formula-card:nth-child(even) {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+        }
+
+        .formula-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: #10B981;
+            color: white;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .formula-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #065F46;
+            margin-bottom: 12px;
+        }
+
+        .formula-template {
+            background: white;
+            border-radius: 10px;
+            padding: 14px;
+            font-size: 14px;
+            color: #047857;
+            margin-bottom: 12px;
+            border-left: 3px solid #10B981;
+        }
+
+        .formula-example {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .formula-example strong {
+            color: #10B981;
+        }
+
+        .tips-section {
+            background: linear-gradient(135deg, #10B981, #34D399);
+            border-radius: 20px;
+            padding: 32px;
+            color: white;
+        }
+
+        .tips-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .tip-item {
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .tip-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .tip-text {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            border-top: 1px solid #eee;
+        }
+
+        .nav-btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn.prev { background: #f1f3f5; color: #666; }
+        .nav-btn.next { background: linear-gradient(135deg, #10B981, #34D399); color: white; }
+
+        @media (max-width: 768px) {
+            .formula-grid { grid-template-columns: 1fr; }
+            .tips-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="index.html" class="back-link">← 返回目录</a>
+        <h1>爆款标题八大公式</h1>
+        <p class="header-subtitle" style="opacity: 0.9;">教程四 · 实用标题模板 · 快速套用</p>
+    </div>
+
+    <div class="container">
+        <div class="formula-grid">
+            <div class="formula-card">
+                <div class="formula-num">1</div>
+                <div class="formula-name">数字法</div>
+                <div class="formula-template">
+                    数字 + 核心价值 + 结果<br>
+                    <em>例：3个技巧，让你的视频播放量翻倍</em>
+                </div>
+                <div class="formula-example">
+                    <strong>原理：</strong>数字具体可信，降低认知成本
+                </div>
+            </div>
+
+            <div class="formula-card">
+                <div class="formula-num">2</div>
+                <div class="formula-name">痛点法</div>
+                <div class="formula-template">
+                    痛点场景 + 解决方案<br>
+                    <em>例：为什么你发的视频没人看？</em>
+                </div>
+                <div class="formula-example">
+                    <strong>原理：</strong>戳中用户痛点，引发共鸣和点击
+                </div>
+            </div>
+
+            <div class="formula-card">
+                <div class="formula-num">3</div>
+                <div class="formula-name">对比法</div>
+                <div class="formula-template">
+                    对比反差 + 冲突感<br>
+                    <em>例：月薪3000和30000的人差在哪里？</em>
+                </div>
+                <div class="formula-example">
+                    <strong>原理：</strong>制造认知冲突，引发好奇心
+                </div>
+            </div>
+
+            <div class="formula-card">
+                <div class="formula-num">4</div>
+                <div class="formula-name">悬念法</div>
+                <div class="formula-template">
+                    悬念开头 + 引发好奇<br>
+                    <em>例：原来这才是...的真相！</em>
+                </div>
+                <div class="formula-example">
+                    <strong>原理：</strong>信息不对称，引发点击探究
+                </div>
+            </div>
+
+            <div class="formula-card">
+                <div class="formula-num">5</div>
+                <div class="formula-name">身份法</div>
+                <div class="formula-template">
+                    锁定人群 + 身份认同<br>
+                    <em>例：做运营的人一定要懂的5个技巧</em>
+                </div>
+                <div class="formula-example">
+                    <strong>原理：</strong>精准定位目标用户，提高点击精准度
+                </div>
+            </div>
+
+            <div class="formula-card">
+                <div class="formula-num">6</div>
+                <div class="formula-name">利己法</div>
+                <div class="formula-template">
+                    利益承诺 + 价值获取<br>
+                    <em>例：学会这招，每月多赚5000块</em>
+                </div>
+                <div class="formula-example">
+                    <strong>原理：</strong>直接告知用户能获得什么好处
+                </div>
+            </div>
+
+            <div class="formula-card">
+                <div class="formula-num">7</div>
+                <div class="formula-name">蹭热点法</div>
+                <div class="formula-template">
+                    热点事件 + 关联内容<br>
+                    <em>例：蹭完冰墩墩热度后，我的账号爆了</em>
+                </div>
+                <div class="formula-example">
+                    <strong>原理：</strong>借助热点流量获得曝光
+                </div>
+            </div>
+
+            <div class="formula-card">
+                <div class="formula-num">8</div>
+                <div class="formula-name">限时法</div>
+                <div class="formula-template">
+                    紧迫感 + 限时福利<br>
+                    <em>例：仅限今天！价值999的课程免费送</em>
+                </div>
+                <div class="formula-example">
+                    <strong>原理：</strong>制造紧迫感，催促立即行动
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 32px;">
+            <div class="tips-section">
+                <div class="tips-title">💡 标题优化技巧</div>
+                <div class="tips-grid">
+                    <div class="tip-item">
+                        <div class="tip-icon">🔑</div>
+                        <div class="tip-text">标题长度控制在15-20字，太短信息量不足，太长显示不全</div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">📍</div>
+                        <div class="tip-text">关键词前置，让用户一眼看到核心价值</div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">❓</div>
+                        <div class="tip-text">多使用疑问句和感叹句，增强代入感</div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon">🔢</div>
+                        <div class="tip-text">包含数字的标题点击率平均提升37%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #10B981, #34D399); color: white;">
+            <h3 style="font-size: 18px; margin-bottom: 16px;">📋 本章要点</h3>
+            <ul style="font-size: 15px; line-height: 2; padding-left: 20px;">
+                <li>八大公式：数字法、痛点法、对比法、悬念法、身份法、利己法、蹭热点法、限时法</li>
+                <li>好标题 = 引发好奇 + 给出价值 + 精准定位</li>
+                <li>标题不是越长越好，关键信息前置</li>
+                <li>建立标题库：A/B测试不同标题效果</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="nav-footer">
+        <a href="tutorial-03-viral-formulas.html" class="nav-btn prev">← 上一课</a>
+        <a href="tutorial-05-operations.html" class="nav-btn next">下一课 →</a>
+    </div>
+</body>
+</html>

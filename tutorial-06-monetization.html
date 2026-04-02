@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教程六：变现路径与商业闭环</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+            background: #f8f9fa;
+            color: #2C3E50;
+            line-height: 1.7;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #EC4899 0%, #F472B6 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .back-link {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            margin-bottom: 24px;
+        }
+
+        .monetize-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .monetize-card {
+            background: linear-gradient(135deg, #FDF2F8, #FBCFE8);
+            border-radius: 16px;
+            padding: 20px 12px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .monetize-card:hover {
+            border-color: #EC4899;
+            transform: translateY(-4px);
+        }
+
+        .monetize-icon {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .monetize-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: #9D174D;
+            margin-bottom: 6px;
+        }
+
+        .monetize-desc {
+            font-size: 11px;
+            color: #666;
+        }
+
+        .live-flow {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .flow-title {
+            font-size: 18px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .flow-steps {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .flow-step {
+            flex: 1;
+            text-align: center;
+            padding: 16px 8px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .flow-step-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .flow-step-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #1D1D1F;
+        }
+
+        .flow-arrow {
+            font-size: 18px;
+            color: #EC4899;
+            flex-shrink: 0;
+        }
+
+        .private-flow {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 24px;
+            background: linear-gradient(135deg, #FDF2F8, #FBCFE8);
+            border-radius: 16px;
+        }
+
+        .private-step {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .private-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .private-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: #9D174D;
+        }
+
+        .private-arrow {
+            font-size: 24px;
+            color: #EC4899;
+        }
+
+        .闭环-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #EC4899, #F472B6);
+            border-radius: 20px;
+            color: white;
+        }
+
+        .闭环-item {
+            text-align: center;
+            padding: 20px 24px;
+        }
+
+        .闭环-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .闭环-name {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .闭环-arrow {
+            font-size: 28px;
+            margin: 0 10px;
+        }
+
+        .formula-list {
+            display: grid;
+            gap: 16px;
+        }
+
+        .formula-item {
+            display: flex;
+            gap: 16px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #EC4899;
+        }
+
+        .formula-num {
+            width: 32px;
+            height: 32px;
+            background: #EC4899;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .formula-content h4 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .formula-content p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            border-top: 1px solid #eee;
+        }
+
+        .nav-btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn.prev { background: #f1f3f5; color: #666; }
+        .nav-btn.next { background: linear-gradient(135deg, #EC4899, #F472B6); color: white; }
+
+        @media (max-width: 768px) {
+            .monetize-grid { grid-template-columns: repeat(2, 1fr); }
+            .flow-steps { flex-direction: column; }
+            .flow-arrow { transform: rotate(90deg); }
+            .private-flow { flex-direction: column; }
+            .闭环-diagram { flex-direction: column; gap: 16px; }
+            .闭环-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="index.html" class="back-link">← 返回目录</a>
+        <h1>变现路径与商业闭环</h1>
+        <p class="header-subtitle" style="opacity: 0.9;">教程六 · 五大变现模式 · 直播带货 · 私域转化</p>
+    </div>
+
+    <div class="container">
+        <!-- 五大变现模式 -->
+        <div class="card">
+            <h2 class="section-title" style="font-size: 24px; margin-bottom: 20px;">💰 五大变现模式</h2>
+            <div class="monetize-grid">
+                <div class="monetize-card">
+                    <div class="monetize-icon">🛒</div>
+                    <div class="monetize-name">直播带货</div>
+                    <div class="monetize-desc">佣金+坑位费</div>
+                </div>
+                <div class="monetize-card">
+                    <div class="monetize-icon">📺</div>
+                    <div class="monetize-name">广告植入</div>
+                    <div class="monetize-desc">品牌合作</div>
+                </div>
+                <div class="monetize-card">
+                    <div class="monetize-icon">📚</div>
+                    <div class="monetize-name">知识付费</div>
+                    <div class="monetize-desc">课程+咨询</div>
+                </div>
+                <div class="monetize-card">
+                    <div class="monetize-icon">🌐</div>
+                    <div class="monetize-name">私域变现</div>
+                    <div class="monetize-desc">微信+社群</div>
+                </div>
+                <div class="monetize-card">
+                    <div class="monetize-icon">⭐</div>
+                    <div class="monetize-name">打赏分成</div>
+                    <div class="monetize-desc">直播打赏</div>
+                </div>
+            </div>
+
+            <div class="formula-list" style="margin-top: 24px;">
+                <div class="formula-item">
+                    <div class="formula-num">1</div>
+                    <div class="formula-content">
+                        <h4>直播带货</h4>
+                        <p>适合有供应链资源或选品能力的账号，通过直播销售商品获取佣金</p>
+                    </div>
+                </div>
+                <div class="formula-item">
+                    <div class="formula-num">2</div>
+                    <div class="formula-content">
+                        <h4>广告植入</h4>
+                        <p>适合粉丝粘性高的内容账号，通过植入广告获取收入</p>
+                    </div>
+                </div>
+                <div class="formula-item">
+                    <div class="formula-num">3</div>
+                    <div class="formula-content">
+                        <h4>知识付费</h4>
+                        <p>适合垂直领域专家，通过卖课程、卖服务变现</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 直播带货全链路 -->
+        <div class="card">
+            <h2 class="section-title" style="font-size: 24px; margin-bottom: 20px;">📺 直播带货全链路</h2>
+            <div class="live-flow">
+                <div class="flow-title">从引流到成交的完整路径</div>
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <div class="flow-step-icon">🎬</div>
+                        <div class="flow-step-name">短视频引流</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="flow-step-icon">📱</div>
+                        <div class="flow-step-name">直播预热</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="flow-step-icon">🎥</div>
+                        <div class="flow-step-name">直播互动</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="flow-step-icon">🛒</div>
+                        <div class="flow-step-name">商品讲解</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="flow-step-icon">💳</div>
+                        <div class="flow-step-name">下单转化</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="flow-step-icon">📦</div>
+                        <div class="flow-step-name">售后复购</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 私域引流 -->
+        <div class="card">
+            <h2 class="section-title" style="font-size: 24px; margin-bottom: 20px;">🔗 私域引流转化路径</h2>
+            <div class="private-flow">
+                <div class="private-step">
+                    <div class="private-icon">📱</div>
+                    <div class="private-name">抖音粉丝</div>
+                </div>
+                <div class="private-arrow">→</div>
+                <div class="private-step">
+                    <div class="private-icon">📝</div>
+                    <div class="private-name">评论私信</div>
+                </div>
+                <div class="private-arrow">→</div>
+                <div class="private-step">
+                    <div class="private-icon">👤</div>
+                    <div class="private-name">加微信</div>
+                </div>
+                <div class="private-arrow">→</div>
+                <div class="private-step">
+                    <div class="private-icon">👥</div>
+                    <div class="private-name">社群运营</div>
+                </div>
+                <div class="private-arrow">→</div>
+                <div class="private-step">
+                    <div class="private-icon">💰</div>
+                    <div class="private-name">转化变现</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 商业闭环 -->
+        <div class="card">
+            <h2 class="section-title" style="font-size: 24px; margin-bottom: 20px;">🔄 商业闭环模型</h2>
+            <div class="闭环-diagram">
+                <div class="闭环-item">
+                    <div class="闭环-icon">🎯</div>
+                    <div class="闭环-name">精准定位</div>
+                </div>
+                <div class="闭环-arrow">→</div>
+                <div class="闭环-item">
+                    <div class="闭环-icon">📹</div>
+                    <div class="闭环-name">内容生产</div>
+                </div>
+                <div class="闭环-arrow">→</div>
+                <div class="闭环-item">
+                    <div class="闭环-icon">👥</div>
+                    <div class="闭环-name">粉丝积累</div>
+                </div>
+                <div class="闭环-arrow">→</div>
+                <div class="闭环-item">
+                    <div class="闭环-icon">💰</div>
+                    <div class="闭环-name">商业变现</div>
+                </div>
+                <div class="闭环-arrow">→</div>
+                <div class="闭环-item">
+                    <div class="闭环-icon">🔄</div>
+                    <div class="闭环-name">循环放大</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #EC4899, #F472B6); color: white;">
+            <h3 style="font-size: 18px; margin-bottom: 16px;">📋 本章要点</h3>
+            <ul style="font-size: 15px; line-height: 2; padding-left: 20px;">
+                <li>五大变现模式：直播带货、广告植入、知识付费、私域变现、打赏分成</li>
+                <li>直播带货全链路：引流→预热→互动→讲解→转化→复购</li>
+                <li>私域是提升LTV的关键，可重复触达用户</li>
+                <li>建立商业闭环：流量→粉丝→变现→再投入→增长</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="nav-footer">
+        <a href="tutorial-05-operations.html" class="nav-btn prev">← 上一课</a>
+        <a href="tutorial-07-cover-design.html" class="nav-btn next">下一课 →</a>
+    </div>
+</body>
+</html>

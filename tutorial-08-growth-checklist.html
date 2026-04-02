@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教程八：增长自查清单</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+            background: #f8f9fa;
+            color: #2C3E50;
+            line-height: 1.7;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #6366F1 0%, #818CF8 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .back-link {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            margin-bottom: 24px;
+        }
+
+        .checklist-section {
+            margin-bottom: 32px;
+        }
+
+        .checklist-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checklist-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #6366F1, #818CF8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .checklist-items {
+            list-style: none;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+        }
+
+        .checklist-item:hover {
+            background: #f0f0f5;
+        }
+
+        .check-box {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #6366F1;
+            border-radius: 6px;
+            flex-shrink: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .check-box.checked {
+            background: #6366F1;
+            color: white;
+        }
+
+        .check-content {
+            flex: 1;
+        }
+
+        .check-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .check-desc {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .score-section {
+            background: linear-gradient(135deg, #6366F1, #818CF8);
+            border-radius: 20px;
+            padding: 32px;
+            color: white;
+            text-align: center;
+        }
+
+        .score-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .score-item {
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .score-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .score-value {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .diagnosis-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .diagnosis-card {
+            background: #f8f9fa;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .diagnosis-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .diagnosis-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .diagnosis-desc {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .plan-section {
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .plan-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .plan-timeline {
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .plan-timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #6366F1;
+        }
+
+        .plan-item {
+            position: relative;
+            padding: 16px 0;
+        }
+
+        .plan-item::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            background: #6366F1;
+            border-radius: 50%;
+        }
+
+        .plan-week {
+            font-size: 12px;
+            font-weight: 600;
+            color: #6366F1;
+            margin-bottom: 4px;
+        }
+
+        .plan-content {
+            font-size: 14px;
+        }
+
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            border-top: 1px solid #eee;
+        }
+
+        .nav-btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn.prev { background: #f1f3f5; color: #666; }
+        .nav-btn.next { background: linear-gradient(135deg, #6366F1, #818CF8); color: white; }
+
+        @media (max-width: 768px) {
+            .score-grid { grid-template-columns: repeat(2, 1fr); }
+            .diagnosis-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="index.html" class="back-link">← 返回目录</a>
+        <h1>增长自查清单</h1>
+        <p class="header-subtitle" style="opacity: 0.9;">教程八 · 诊断模型 · 优化策略</p>
+    </div>
+
+    <div class="container">
+        <!-- 账号诊断清单 -->
+        <div class="card">
+            <div class="checklist-section">
+                <div class="checklist-title">
+                    <div class="checklist-icon">📍</div>
+                    定位诊断
+                </div>
+                <ul class="checklist-items">
+                    <li class="checklist-item">
+                        <div class="check-box" onclick="this.classList.toggle('checked')"></div>
+                        <div class="check-content">
+                            <div class="check-title">账号定位清晰</div>
+                            <div class="check-desc">目标人群明确，内容垂直度高</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item">
+                        <div class="check-box" onclick="this.classList.toggle('checked')"></div>
+                        <div class="check-content">
+                            <div class="check-title">头像、昵称、简介规范</div>
+                            <div class="check-desc">专业、有辨识度、一句话说清价值</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item">
+                        <div class="check-box" onclick="this.classList.toggle('checked')"></div>
+                        <div class="check-content">
+                            <div class="check-title">差异化优势明确</div>
+                            <div class="check-desc">与竞品有明显区分，用户选择你的理由清晰</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="checklist-section">
+                <div class="checklist-title">
+                    <div class="checklist-icon">📹</div>
+                    内容诊断
+                </div>
+                <ul class="checklist-items">
+                    <li class="checklist-item">
+                        <div class="check-box" onclick="this.classList.toggle('checked')"></div>
+                        <div class="check-content">
+                            <div class="check-title">选题有话题性</div>
+                            <div class="check-desc">选题能引发共鸣或有传播潜力</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item">
+                        <div class="check-box" onclick="this.classList.toggle('checked')"></div>
+                        <div class="check-content">
+                            <div class="check-title">标题吸引点击</div>
+                            <div class="check-desc">标题有悬念、有价值、有情绪</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item">
+                        <div class="check-box" onclick="this.classList.toggle('checked')"></div>
+                        <div class="check-content">
+                            <div class="check-title">封面有视觉冲击</div>
+                            <div class="check-desc">信息量大、对比度高、能激发好奇</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item">
+                        <div class="check-box" onclick="this.classList.toggle('checked')"></div>
+                        <div class="check-content">
+                            <div class="check-title">开头有钩子</div>
+                            <div class="check-desc">前3秒能抓住注意力，防止流失</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="checklist-section">
+                <div class="checklist-title">
+                    <div class="checklist-icon">📊</div>
+                    数据诊断
+                </div>
+                <ul class="checklist-items">
+                    <li class="checklist-item">
+                        <div class="check-box" onclick="this.classList.toggle('checked')"></div>
+                        <div class="check-content">
+                            <div class="check-title">完播率 > 35%</div>
+                            <div class="check-desc">内容有吸引力，用户愿意看完</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item">
+                        <div class="check-box" onclick="this.classList.toggle('checked')"></div>
+                        <div class="check-content">
+                            <div class="check-title">互动率 > 5%</div>
+                            <div class="check-desc">内容引发互动，评论、点赞、收藏</div>
+                        </div>
+                    </li>
+                    <li class="checklist-item">
+                        <div class="check-box" onclick="this.classList.toggle('checked')"></div>
+                        <div class="check-content">
+                            <div class="check-title">主页访问率高</div>
+                            <div class="check-desc">封面和内容吸引用户进入主页</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 得分评估 -->
+        <div class="score-section">
+            <div class="score-title">📈 账号健康度自评</div>
+            <div class="score-grid">
+                <div class="score-item">
+                    <div class="score-label">定位清晰度</div>
+                    <div class="score-value">/10</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">内容质量</div>
+                    <div class="score-value">/10</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">运营规范度</div>
+                    <div class="score-value">/10</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-label">变现准备度</div>
+                    <div class="score-value">/10</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 问题诊断 -->
+        <div class="card">
+            <h2 class="section-title" style="font-size: 24px; margin-bottom: 20px;">🔍 常见问题诊断</h2>
+            <div class="diagnosis-grid">
+                <div class="diagnosis-card">
+                    <div class="diagnosis-icon">❄️</div>
+                    <div class="diagnosis-title">播放量低</div>
+                    <div class="diagnosis-desc">检查选题是否冷门、标签是否精准、发布时间是否合适</div>
+                </div>
+                <div class="diagnosis-card">
+                    <div class="diagnosis-icon">🏃</div>
+                    <div class="diagnosis-title">涨粉慢</div>
+                    <div class="diagnosis-desc">检查内容是否有增量价值、是否建立人设记忆点</div>
+                </div>
+                <div class="diagnosis-card">
+                    <div class="diagnosis-icon">💬</div>
+                    <div class="diagnosis-title">互动少</div>
+                    <div class="diagnosis-desc">检查是否设置互动点、话题是否开放、是否引导评论</div>
+                </div>
+                <div class="diagnosis-card">
+                    <div class="diagnosis-icon">💰</div>
+                    <div class="diagnosis-title">变现难</div>
+                    <div class="diagnosis-desc">检查粉丝精准度、账号人设是否适合变现</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 优化计划 -->
+        <div class="card">
+            <div class="plan-section">
+                <div class="plan-title">📅 30天优化执行计划</div>
+                <div class="plan-timeline">
+                    <div class="plan-item">
+                        <div class="plan-week">第1周</div>
+                        <div class="plan-content">定位梳理、竞品分析、确定差异化方向</div>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-week">第2周</div>
+                        <div class="plan-content">内容选题库搭建、标题公式测试、封面模板制作</div>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-week">第3周</div>
+                        <div class="plan-content">发布频率测试、数据监控、A/B测试</div>
+                    </div>
+                    <div class="plan-item">
+                        <div class="plan-week">第4周</div>
+                        <div class="plan-content">复盘优化、确定最优内容模型、制定长期计划</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #6366F1, #818CF8); color: white;">
+            <h3 style="font-size: 18px; margin-bottom: 16px;">📋 本章要点</h3>
+            <ul style="font-size: 15px; line-height: 2; padding-left: 20px;">
+                <li>建立系统化的自查清单，定期诊断账号状态</li>
+                <li>重点关注：完播率、互动率、涨粉速度</li>
+                <li>问题诊断要找准原因，对症下药</li>
+                <li>制定可执行的优化计划，持续迭代改进</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="nav-footer">
+        <a href="tutorial-07-cover-design.html" class="nav-btn prev">← 上一课</a>
+        <a href="index.html" class="nav-btn next">返回目录 →</a>
+    </div>
+</body>
+</html>

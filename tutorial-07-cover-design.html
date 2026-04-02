@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教程七：封面设计法则</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+            background: #f8f9fa;
+            color: #2C3E50;
+            line-height: 1.7;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #EF4444 0%, #F87171 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .back-link {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            margin-bottom: 24px;
+        }
+
+        .cover-rules {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .rule-box {
+            background: linear-gradient(135deg, #FEF2F2, #FEE2E2);
+            border-radius: 16px;
+            padding: 24px;
+            border-left: 4px solid #EF4444;
+        }
+
+        .rule-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .rule-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #991B1B;
+            margin-bottom: 8px;
+        }
+
+        .rule-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .cover-examples {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .example-card {
+            background: #f8f9fa;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .example-preview {
+            height: 180px;
+            background: linear-gradient(135deg, #ddd, #eee);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .example-preview.red { background: linear-gradient(135deg, #EF4444, #F87171); }
+        .example-preview.blue { background: linear-gradient(135deg, #3B82F6, #60A5FA); }
+        .example-preview.green { background: linear-gradient(135deg, #10B981, #34D399); }
+
+        .example-info {
+            padding: 16px;
+        }
+
+        .example-type {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .example-desc {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .layout-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .layout-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .layout-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .layout-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .tips-box {
+            background: linear-gradient(135deg, #EF4444, #F87171);
+            border-radius: 20px;
+            padding: 32px;
+            color: white;
+        }
+
+        .tips-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .tips-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .tip-item {
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .tip-item strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .color-palettes {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .palette {
+            flex: 1;
+            min-width: 150px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .palette-colors {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+
+        .palette-color {
+            flex: 1;
+            height: 32px;
+            border-radius: 6px;
+        }
+
+        .palette-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .nav-footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 40px;
+            border-top: 1px solid #eee;
+        }
+
+        .nav-btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn.prev { background: #f1f3f5; color: #666; }
+        .nav-btn.next { background: linear-gradient(135deg, #EF4444, #F87171); color: white; }
+
+        @media (max-width: 768px) {
+            .cover-rules { grid-template-columns: 1fr; }
+            .cover-examples { grid-template-columns: 1fr; }
+            .layout-grid { grid-template-columns: repeat(2, 1fr); }
+            .tips-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="index.html" class="back-link">← 返回目录</a>
+        <h1>封面设计法则</h1>
+        <p class="header-subtitle" style="opacity: 0.9;">教程七 · 视觉冲击 · 点击率提升</p>
+    </div>
+
+    <div class="container">
+        <!-- 封面设计原则 -->
+        <div class="card">
+            <h2 class="section-title" style="font-size: 24px; margin-bottom: 20px;">📐 封面设计四大原则</h2>
+            <div class="cover-rules">
+                <div class="rule-box">
+                    <div class="rule-icon">👁️</div>
+                    <div class="rule-title">信息量大</div>
+                    <div class="rule-desc">封面要传达核心信息，让用户一眼看明白视频内容</div>
+                </div>
+                <div class="rule-box">
+                    <div class="rule-icon">⚡</div>
+                    <div class="rule-title">视觉冲击</div>
+                    <div class="rule-desc">使用高对比度色彩、大字体、动态元素吸引注意力</div>
+                </div>
+                <div class="rule-box">
+                    <div class="rule-icon">❓</div>
+                    <div class="rule-title">激发好奇</div>
+                    <div class="rule-desc">制造悬念或冲突，让用户想点击了解更多</div>
+                </div>
+                <div class="rule-box">
+                    <div class="rule-icon">🎯</div>
+                    <div class="rule-title">精准匹配</div>
+                    <div class="rule-desc">封面风格与目标人群、内容定位保持一致</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 封面类型 -->
+        <div class="card">
+            <h2 class="section-title" style="font-size: 24px; margin-bottom: 20px;">🖼️ 高点击率封面类型</h2>
+            <div class="cover-examples">
+                <div class="example-card">
+                    <div class="example-preview red">🔥</div>
+                    <div class="example-info">
+                        <div class="example-type">人物+文字</div>
+                        <div class="example-desc">真人出镜+核心文字，直接有冲击力</div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-preview blue">📊</div>
+                    <div class="example-info">
+                        <div class="example-type">数据展示</div>
+                        <div class="example-desc">突出数字和成果，增强可信度</div>
+                    </div>
+                </div>
+                <div class="example-card">
+                    <div class="example-preview green">❓</div>
+                    <div class="example-info">
+                        <div class="example-type">悬念式</div>
+                        <div class="example-desc">制造悬念，引发好奇促点击</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 构图方式 -->
+        <div class="card">
+            <h2 class="section-title" style="font-size: 24px; margin-bottom: 20px;">📐 封面构图方式</h2>
+            <div class="layout-grid">
+                <div class="layout-card">
+                    <div class="layout-icon">🧍</div>
+                    <div class="layout-name">人物居中</div>
+                </div>
+                <div class="layout-card">
+                    <div class="layout-icon">📐</div>
+                    <div class="layout-name">三分法则</div>
+                </div>
+                <div class="layout-card">
+                    <div class="layout-icon">⬆️</div>
+                    <div class="layout-name">底部留白</div>
+                </div>
+                <div class="layout-card">
+                    <div class="layout-icon">📚</div>
+                    <div class="layout-name">图文分栏</div>
+                </div>
+                <div class="layout-card">
+                    <div class="layout-icon">🖼️</div>
+                    <div class="layout-name">拼图组合</div>
+                </div>
+                <div class="layout-card">
+                    <div class="layout-icon">🎯</div>
+                    <div class="layout-name">中心聚焦</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 色彩搭配 -->
+        <div class="card">
+            <h2 class="section-title" style="font-size: 24px; margin-bottom: 20px;">🎨 高点击率色彩搭配</h2>
+            <div class="color-palettes">
+                <div class="palette">
+                    <div class="palette-colors">
+                        <div class="palette-color" style="background: #EF4444;"></div>
+                        <div class="palette-color" style="background: #F87171;"></div>
+                        <div class="palette-color" style="background: #FCA5A5;"></div>
+                    </div>
+                    <div class="palette-name">红+粉系 · 情感类</div>
+                </div>
+                <div class="palette">
+                    <div class="palette-colors">
+                        <div class="palette-color" style="background: #3B82F6;"></div>
+                        <div class="palette-color" style="background: #60A5FA;"></div>
+                        <div class="palette-color" style="background: #93C5FD;"></div>
+                    </div>
+                    <div class="palette-name">蓝+浅蓝 · 知识类</div>
+                </div>
+                <div class="palette">
+                    <div class="palette-colors">
+                        <div class="palette-color" style="background: #10B981;"></div>
+                        <div class="palette-color" style="background: #34D399;"></div>
+                        <div class="palette-color" style="background: #6EE7B7;"></div>
+                    </div>
+                    <div class="palette-name">绿+青系 · 健康类</div>
+                </div>
+                <div class="palette">
+                    <div class="palette-colors">
+                        <div class="palette-color" style="background: #8B5CF6;"></div>
+                        <div class="palette-color" style="background: #A78BFA;"></div>
+                        <div class="palette-color" style="background: #C4B5FD;"></div>
+                    </div>
+                    <div class="palette-name">紫+薰系 · 时尚类</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 设计技巧 -->
+        <div class="card">
+            <div class="tips-box">
+                <div class="tips-title">💡 封面设计必备技巧</div>
+                <div class="tips-list">
+                    <div class="tip-item">
+                        <strong>字体选择</strong>
+                        使用粗体无衬线字体，避开宋体
+                    </div>
+                    <div class="tip-item">
+                        <strong>文字大小</strong>
+                        主标题占封面1/3，副标题更小
+                    </div>
+                    <div class="tip-item">
+                        <strong>留白设计</strong>
+                        上下各留10%，放置文字信息
+                    </div>
+                    <div class="tip-item">
+                        <strong>对比度</strong>
+                        文字与背景对比度要高，易读性强
+                    </div>
+                    <div class="tip-item">
+                        <strong>统一风格</strong>
+                        账号所有封面保持视觉一致性
+                    </div>
+                    <div class="tip-item">
+                        <strong>测试优化</strong>
+                        A/B测试不同封面，持续优化
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, #EF4444, #F87171); color: white;">
+            <h3 style="font-size: 18px; margin-bottom: 16px;">📋 本章要点</h3>
+            <ul style="font-size: 15px; line-height: 2; padding-left: 20px;">
+                <li>封面四原则：信息量大、视觉冲击、激发好奇、精准匹配</li>
+                <li>人物+文字类封面点击率最高</li>
+                <li>选择与内容调性匹配的色彩方案</li>
+                <li>建立封面素材库，统一账号视觉风格</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="nav-footer">
+        <a href="tutorial-06-monetization.html" class="nav-btn prev">← 上一课</a>
+        <a href="tutorial-08-growth-checklist.html" class="nav-btn next">下一课 →</a>
+    </div>
+</body>
+</html>
